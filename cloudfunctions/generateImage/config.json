@@ -1,0 +1,8 @@
+{
+  "timeout": 60,
+  "envVariables": {
+    "HUNYUAN_IMAGE_MODEL": "hunyuan-image",
+    "HUNYUAN_IMAGE_VERSION": "v1.9",
+    "HUNYUAN_IMAGE_SIZE": "1024x1024"
+  }
+}

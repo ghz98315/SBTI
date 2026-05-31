@@ -1,0 +1,312 @@
+[
+  {
+    "id": 1,
+    "dimension": 0,
+    "text": "面对新任务时，你更接近哪种状态？",
+    "options": [
+      { "id": "A", "text": "马上定目标和节奏，先把局面拿住", "value": "H" },
+      { "id": "B", "text": "先观察信息，再判断要不要投入", "value": "M" },
+      { "id": "C", "text": "先放一放，等事情自己变清楚", "value": "L" }
+    ]
+  },
+  {
+    "id": 2,
+    "dimension": 1,
+    "text": "和别人协作时，你通常会？",
+    "options": [
+      { "id": "A", "text": "主动推进，把责任和分工说清", "value": "H" },
+      { "id": "B", "text": "看团队需要，必要时补位", "value": "M" },
+      { "id": "C", "text": "更希望别人先给出明确安排", "value": "L" }
+    ]
+  },
+  {
+    "id": 3,
+    "dimension": 2,
+    "text": "遇到变化时，你的第一反应是？",
+    "options": [
+      { "id": "A", "text": "兴奋，变化意味着机会", "value": "H" },
+      { "id": "B", "text": "谨慎，先看影响范围", "value": "M" },
+      { "id": "C", "text": "抗拒，希望维持原来的秩序", "value": "L" }
+    ]
+  },
+  {
+    "id": 4,
+    "dimension": 3,
+    "text": "你做决定时更依赖什么？",
+    "options": [
+      { "id": "A", "text": "直接判断和行动反馈", "value": "H" },
+      { "id": "B", "text": "经验、信息和直觉一起看", "value": "M" },
+      { "id": "C", "text": "反复确认，避免做错", "value": "L" }
+    ]
+  },
+  {
+    "id": 5,
+    "dimension": 4,
+    "text": "当关系里出现摩擦时，你会？",
+    "options": [
+      { "id": "A", "text": "直接沟通，把问题摊开", "value": "H" },
+      { "id": "B", "text": "先降温，找合适时机再说", "value": "M" },
+      { "id": "C", "text": "尽量回避，不想让事情变大", "value": "L" }
+    ]
+  },
+  {
+    "id": 6,
+    "dimension": 5,
+    "text": "你的精力更容易被什么点燃？",
+    "options": [
+      { "id": "A", "text": "挑战、竞争和突破", "value": "H" },
+      { "id": "B", "text": "稳定成长和适度变化", "value": "M" },
+      { "id": "C", "text": "舒服、安全和低消耗", "value": "L" }
+    ]
+  },
+  {
+    "id": 7,
+    "dimension": 6,
+    "text": "你对规则的态度更像？",
+    "options": [
+      { "id": "A", "text": "规则可以被我重组和优化", "value": "H" },
+      { "id": "B", "text": "合理就遵守，不合理再调整", "value": "M" },
+      { "id": "C", "text": "规则让人安心，最好别乱动", "value": "L" }
+    ]
+  },
+  {
+    "id": 8,
+    "dimension": 7,
+    "text": "别人对你的第一印象更可能是？",
+    "options": [
+      { "id": "A", "text": "有存在感，能带动气氛", "value": "H" },
+      { "id": "B", "text": "好相处，但有自己的节奏", "value": "M" },
+      { "id": "C", "text": "安静慢热，不太主动表达", "value": "L" }
+    ]
+  },
+  {
+    "id": 9,
+    "dimension": 8,
+    "text": "压力很大时，你更容易？",
+    "options": [
+      { "id": "A", "text": "越压越清醒，开始解决问题", "value": "H" },
+      { "id": "B", "text": "先稳住情绪，再逐步处理", "value": "M" },
+      { "id": "C", "text": "明显耗尽，需要先停下来", "value": "L" }
+    ]
+  },
+  {
+    "id": 10,
+    "dimension": 9,
+    "text": "你更希望自己的人生像什么？",
+    "options": [
+      { "id": "A", "text": "不断升级的主线任务", "value": "H" },
+      { "id": "B", "text": "有起伏但总体可控的旅程", "value": "M" },
+      { "id": "C", "text": "少点折腾，多点平静", "value": "L" }
+    ]
+  },
+  {
+    "id": 11,
+    "dimension": 10,
+    "text": "你的表达方式通常更像？",
+    "options": [
+      { "id": "A", "text": "直接、有梗、情绪到位", "value": "H" },
+      { "id": "B", "text": "看对象调整表达强度", "value": "M" },
+      { "id": "C", "text": "克制，能不说就少说", "value": "L" }
+    ]
+  },
+  {
+    "id": 12,
+    "dimension": 11,
+    "text": "你更容易在哪种状态里找到自己？",
+    "options": [
+      { "id": "A", "text": "人群、项目和具体行动中", "value": "H" },
+      { "id": "B", "text": "独处与协作之间来回切换", "value": "M" },
+      { "id": "C", "text": "独处、沉浸和低干扰环境里", "value": "L" }
+    ]
+  },
+  {
+    "id": 13,
+    "dimension": 12,
+    "text": "如果计划失败，你会？",
+    "options": [
+      { "id": "A", "text": "立刻换方案继续冲", "value": "H" },
+      { "id": "B", "text": "复盘原因，再决定下一步", "value": "M" },
+      { "id": "C", "text": "先怀疑自己是不是不适合", "value": "L" }
+    ]
+  },
+  {
+    "id": 14,
+    "dimension": 13,
+    "text": "你对亲密关系的期待更接近？",
+    "options": [
+      { "id": "A", "text": "热烈、明确、彼此投入", "value": "H" },
+      { "id": "B", "text": "舒服、稳定、留有空间", "value": "M" },
+      { "id": "C", "text": "不确定，既想靠近又怕负担", "value": "L" }
+    ]
+  },
+  {
+    "id": 15,
+    "dimension": 14,
+    "text": "你最不能接受哪种感觉？",
+    "options": [
+      { "id": "A", "text": "被限制、被低估、不能发挥", "value": "H" },
+      { "id": "B", "text": "失去平衡，事情不可控", "value": "M" },
+      { "id": "C", "text": "被迫面对太多期待", "value": "L" }
+    ]
+  },
+  {
+    "id": 16,
+    "dimension": 0,
+    "text": "你更常怎样开始一天？",
+    "options": [
+      { "id": "A", "text": "迅速进入任务模式", "value": "H" },
+      { "id": "B", "text": "按当天状态慢慢启动", "value": "M" },
+      { "id": "C", "text": "需要很久才能真正上线", "value": "L" }
+    ]
+  },
+  {
+    "id": 17,
+    "dimension": 1,
+    "text": "别人找你帮忙时，你通常会？",
+    "options": [
+      { "id": "A", "text": "能帮就马上接住", "value": "H" },
+      { "id": "B", "text": "先看自己有没有余力", "value": "M" },
+      { "id": "C", "text": "容易答应，但之后有压力", "value": "L" }
+    ]
+  },
+  {
+    "id": 18,
+    "dimension": 2,
+    "text": "你对新鲜事物的态度是？",
+    "options": [
+      { "id": "A", "text": "先试再说", "value": "H" },
+      { "id": "B", "text": "了解清楚再决定", "value": "M" },
+      { "id": "C", "text": "除非必要，否则不想换", "value": "L" }
+    ]
+  },
+  {
+    "id": 19,
+    "dimension": 3,
+    "text": "你更常被哪句话形容？",
+    "options": [
+      { "id": "A", "text": "胆子大，敢拍板", "value": "H" },
+      { "id": "B", "text": "还算稳，会权衡", "value": "M" },
+      { "id": "C", "text": "想太多，下手慢", "value": "L" }
+    ]
+  },
+  {
+    "id": 20,
+    "dimension": 4,
+    "text": "你处理冲突的方式是？",
+    "options": [
+      { "id": "A", "text": "把话说透，尽快解决", "value": "H" },
+      { "id": "B", "text": "保留余地，不把关系说死", "value": "M" },
+      { "id": "C", "text": "沉默消化，尽量不正面碰", "value": "L" }
+    ]
+  },
+  {
+    "id": 21,
+    "dimension": 5,
+    "text": "你最容易沉迷的事情是？",
+    "options": [
+      { "id": "A", "text": "能赢、能突破、能证明自己", "value": "H" },
+      { "id": "B", "text": "有反馈、有进步、不过度消耗", "value": "M" },
+      { "id": "C", "text": "能逃离压力、让自己放空", "value": "L" }
+    ]
+  },
+  {
+    "id": 22,
+    "dimension": 6,
+    "text": "你看待权威时更像？",
+    "options": [
+      { "id": "A", "text": "尊重强者，但不会盲从", "value": "H" },
+      { "id": "B", "text": "能沟通就沟通，没必要硬碰", "value": "M" },
+      { "id": "C", "text": "最好别被注意到", "value": "L" }
+    ]
+  },
+  {
+    "id": 23,
+    "dimension": 7,
+    "text": "在一群陌生人里，你通常？",
+    "options": [
+      { "id": "A", "text": "能自然打开话题", "value": "H" },
+      { "id": "B", "text": "有人带着就能聊", "value": "M" },
+      { "id": "C", "text": "先观察，很少主动", "value": "L" }
+    ]
+  },
+  {
+    "id": 24,
+    "dimension": 8,
+    "text": "面对截止日期，你更像？",
+    "options": [
+      { "id": "A", "text": "越近越能爆发", "value": "H" },
+      { "id": "B", "text": "尽量分段完成", "value": "M" },
+      { "id": "C", "text": "拖到最后才痛苦启动", "value": "L" }
+    ]
+  },
+  {
+    "id": 25,
+    "dimension": 9,
+    "text": "你最想拥有哪种能力？",
+    "options": [
+      { "id": "A", "text": "掌控局面，把事情做成", "value": "H" },
+      { "id": "B", "text": "稳定生活，持续变好", "value": "M" },
+      { "id": "C", "text": "降低欲望，不被世界拉扯", "value": "L" }
+    ]
+  },
+  {
+    "id": 26,
+    "dimension": 10,
+    "text": "你发朋友圈或动态时更像？",
+    "options": [
+      { "id": "A", "text": "想发就发，表达欲很直接", "value": "H" },
+      { "id": "B", "text": "偶尔发，内容会筛选", "value": "M" },
+      { "id": "C", "text": "很少发，甚至想隐藏自己", "value": "L" }
+    ]
+  },
+  {
+    "id": 27,
+    "dimension": 11,
+    "text": "休息日你更倾向？",
+    "options": [
+      { "id": "A", "text": "出去见人、玩、体验新东西", "value": "H" },
+      { "id": "B", "text": "一半社交，一半独处", "value": "M" },
+      { "id": "C", "text": "待在自己的空间里恢复", "value": "L" }
+    ]
+  },
+  {
+    "id": 28,
+    "dimension": 12,
+    "text": "当你被否定时，你更可能？",
+    "options": [
+      { "id": "A", "text": "不服，想证明回来", "value": "H" },
+      { "id": "B", "text": "难受一下，但会消化", "value": "M" },
+      { "id": "C", "text": "记很久，开始怀疑自己", "value": "L" }
+    ]
+  },
+  {
+    "id": 29,
+    "dimension": 13,
+    "text": "你表达喜欢的方式更像？",
+    "options": [
+      { "id": "A", "text": "直接热烈，藏不住", "value": "H" },
+      { "id": "B", "text": "自然照顾，慢慢靠近", "value": "M" },
+      { "id": "C", "text": "反复犹豫，不敢确认", "value": "L" }
+    ]
+  },
+  {
+    "id": 30,
+    "dimension": 14,
+    "text": "你觉得自己最像哪一种？",
+    "options": [
+      { "id": "A", "text": "不断上升的火箭", "value": "H" },
+      { "id": "B", "text": "有节奏摆动的钟", "value": "M" },
+      { "id": "C", "text": "低电量但还在运行的设备", "value": "L" }
+    ]
+  },
+  {
+    "id": 31,
+    "dimension": 8,
+    "text": "最后一题：你现在的真实状态是？",
+    "options": [
+      { "id": "A", "text": "精神在线，甚至还能再测一套", "value": "H" },
+      { "id": "B", "text": "还可以，想看看结果", "value": "M" },
+      { "id": "C", "text": "有点累，只想快点结束", "value": "L" }
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "name": "SBTI人格测试",
+  "description": "一份基于九型人格27种副型的全新微信小程序测试。提供精美设计的首页、31道心理测试题、多维度测试结果、全人格排行榜及测验历史记录，专为年轻群体朋友圈分享打造。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

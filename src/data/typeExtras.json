@@ -1,0 +1,164 @@
+{
+  "CTRL": {
+    "compliment": "你是混乱世界里少数真的能把事情拿住的人。",
+    "socialTip": "你的存在感像一个自动保存按钮，让人安心。",
+    "shareLine": "我的 SBTI 是 CTRL，疑似人形自走进度条。",
+    "visualPrompt": "confident project commander, holding a checklist and glowing save button"
+  },
+  "ATM-er": {
+    "compliment": "你很会托底，别人慌的时候你总能递上一份安心。",
+    "socialTip": "别忘了，你不是所有人的无限额度。",
+    "shareLine": "我的 SBTI 是 ATM-er，余额不多但责任感拉满。",
+    "visualPrompt": "warm generous helper, cute wallet cape, carrying coins and comfort snacks"
+  },
+  "Dior-s": {
+    "compliment": "你有一种看穿热闹之后仍然保持清醒的松弛感。",
+    "socialTip": "你的淡定不是摆烂，是精神层面的高级省电。",
+    "shareLine": "我的 SBTI 是 Dior-s，精神木桶里晒太阳。",
+    "visualPrompt": "relaxed minimalist sage, sitting in a wooden barrel, calm smile"
+  },
+  "BOSS": {
+    "compliment": "你天生适合掌舵，别人还在犹豫时你已经开始规划路线。",
+    "socialTip": "偶尔慢一点，大家才追得上你的发动机。",
+    "shareLine": "我的 SBTI 是 BOSS，人生方向盘已焊手上。",
+    "visualPrompt": "tiny charismatic boss, steering wheel, sharp suit, heroic pose"
+  },
+  "THAN-K": {
+    "compliment": "你擅长在糟糕的局面里找到值得感谢的光。",
+    "socialTip": "善良很好，但也要给自己留一盏灯。",
+    "shareLine": "我的 SBTI 是 THAN-K，正能量发射塔本人。",
+    "visualPrompt": "gentle grateful character, glowing lantern, soft thankful expression"
+  },
+  "OH-NO": {
+    "compliment": "你的风险雷达非常灵敏，能提前发现别人忽略的小裂缝。",
+    "socialTip": "世界不会每秒爆炸，但有你在确实更稳。",
+    "shareLine": "我的 SBTI 是 OH-NO，灾难预警系统上线。",
+    "visualPrompt": "anxious but smart safety guardian, warning sign, cup mat, alert eyes"
+  },
+  "GOGO": {
+    "compliment": "你行动力很强，很多事情因为你开始动起来。",
+    "socialTip": "偶尔看一眼地图，不影响你继续冲。",
+    "shareLine": "我的 SBTI 是 GOGO，先出发再说。",
+    "visualPrompt": "energetic runner, motion lines, sneakers, bright determined smile"
+  },
+  "SEXY": {
+    "compliment": "你自带吸引力，走进房间就能让气氛发生变化。",
+    "socialTip": "魅力是天赋，边界是护盾。",
+    "shareLine": "我的 SBTI 是 SEXY，存在即特效。",
+    "visualPrompt": "charming superstar sticker character, sparkling aura, playful wink"
+  },
+  "LOVE-R": {
+    "compliment": "你感受力很细腻，能把平凡时刻看成一首诗。",
+    "socialTip": "浪漫很好，也要记得现实不是所有桥段都配乐。",
+    "shareLine": "我的 SBTI 是 LOVE-R，万物皆可一见钟情。",
+    "visualPrompt": "romantic poet, heart-shaped leaves, dreamy eyes, soft pink accents"
+  },
+  "MUM": {
+    "compliment": "你很会照顾人，温柔得像随身携带的急救包。",
+    "socialTip": "你也值得被别人好好照顾。",
+    "shareLine": "我的 SBTI 是 MUM，朋友群隐藏妈咪。",
+    "visualPrompt": "caring gentle mom friend, first aid pouch, warm blanket, kind smile"
+  },
+  "FAKE": {
+    "compliment": "你适应力很强，能在不同场合切换到最合适的状态。",
+    "socialTip": "面具很好用，但别忘了给自己留一个真实后台。",
+    "shareLine": "我的 SBTI 是 FAKE，社交皮肤加载中。",
+    "visualPrompt": "cute shapeshifter with theater masks, friendly smile, layered identity"
+  },
+  "OG8K": {
+    "compliment": "你有一种少见的松弛感，很多事到你这里都不再内耗。",
+    "socialTip": "随便不是没主见，是你已经看淡了许多小风浪。",
+    "shareLine": "我的 SBTI 是 OG8K，真的都行。",
+    "visualPrompt": "laid-back emperor of okayness, tiny crown, relaxed sofa, peaceful face"
+  },
+  "MALO": {
+    "compliment": "你保留了很原始的生命力，不容易被无聊规则驯服。",
+    "socialTip": "自由很珍贵，别把会议室当树梢。",
+    "shareLine": "我的 SBTI 是 MALO，人类文明观察员。",
+    "visualPrompt": "playful monkey-like human mascot, banana prop, mischievous grin"
+  },
+  "JOKE-R": {
+    "compliment": "你很会点亮气氛，能把尴尬变成笑声。",
+    "socialTip": "你不需要永远负责逗大家开心。",
+    "shareLine": "我的 SBTI 是 JOKE-R，笑点输出位。",
+    "visualPrompt": "cute little jester, colorful hat, bright laugh, tiny hidden tear"
+  },
+  "WOC!": {
+    "compliment": "你看得很透，只是表达方式经常自带弹幕效果。",
+    "socialTip": "你的震惊通常很准，但音量可以偶尔调低。",
+    "shareLine": "我的 SBTI 是 WOC!，清醒但忍不住感叹。",
+    "visualPrompt": "surprised witty character holding grass, comic exclamation bubble"
+  },
+  "THIN-K": {
+    "compliment": "你思考很深，能把复杂问题拆到别人没想到的层级。",
+    "socialTip": "别在脑内开太久的会，结论也需要落地。",
+    "shareLine": "我的 SBTI 是 THIN-K，已深度思考 300 秒。",
+    "visualPrompt": "thoughtful scholar, floating question marks, notebook, calm sharp eyes"
+  },
+  "SHIT": {
+    "compliment": "你嘴上嫌弃世界，手上却总在努力修好它。",
+    "socialTip": "吐槽是你的燃料，不是你的全部人生。",
+    "shareLine": "我的 SBTI 是 SHIT，一边骂一边拯救世界。",
+    "visualPrompt": "grumpy hero fixing broken world, toolbox, annoyed face, heroic light"
+  },
+  "ZZZZ": {
+    "compliment": "你擅长在低电量模式下保存实力，关键时刻还能交付。",
+    "socialTip": "装死可以恢复能量，但别错过真正想要的事。",
+    "shareLine": "我的 SBTI 是 ZZZZ，deadline 前自动复活。",
+    "visualPrompt": "sleepy zombie-like student, deadline alarm clock, half-awake cute face"
+  },
+  "POOR": {
+    "compliment": "你很懂资源集中，把精力花在真正重要的地方。",
+    "socialTip": "你不是贫困，你是把预算全投给了执念。",
+    "shareLine": "我的 SBTI 是 POOR，穷但专。",
+    "visualPrompt": "focused minimalist character, empty wallet, laser focus, determined eyes"
+  },
+  "MONK": {
+    "compliment": "你有很强的精神结界，能在喧嚣里守住自己的安静。",
+    "socialTip": "清修很好，偶尔也可以接一下人间消息。",
+    "shareLine": "我的 SBTI 是 MONK，正在勿扰模式修仙。",
+    "visualPrompt": "peaceful mini monk, meditation cushion, quiet aura, simple robe"
+  },
+  "IMSB": {
+    "compliment": "你的内心戏很丰富，说明你对选择和关系都很认真。",
+    "socialTip": "别急着判自己傻，你只是脑内弹幕太多。",
+    "shareLine": "我的 SBTI 是 IMSB，脑内小剧场全年无休。",
+    "visualPrompt": "conflicted cute character, two tiny inner voices, dramatic spotlight"
+  },
+  "SOLO": {
+    "compliment": "你很珍惜自己的内在世界，也有独立承受的力量。",
+    "socialTip": "你的城墙很坚固，也可以留一扇小门。",
+    "shareLine": "我的 SBTI 是 SOLO，一个人的王国也很完整。",
+    "visualPrompt": "lonely little king, small castle, soft defensive spikes, gentle eyes"
+  },
+  "FU?K": {
+    "compliment": "你生命力很野，讨厌被无意义的规则困住。",
+    "socialTip": "反叛很有力量，用准方向会更炸。",
+    "shareLine": "我的 SBTI 是 FU?K，野草型生命体。",
+    "visualPrompt": "wild rebel weed spirit, green hair, bold grin, street sticker style"
+  },
+  "DEAD": {
+    "compliment": "你看淡很多东西，所以不容易被虚假的热闹骗走。",
+    "socialTip": "低欲望不是没生命力，可能只是你需要一点真实的火花。",
+    "shareLine": "我的 SBTI 是 DEAD，已通关但还在线。",
+    "visualPrompt": "tired ghost gamer, low battery, peaceful deadpan face, tiny controller"
+  },
+  "IMFW": {
+    "compliment": "你柔软、真诚、没那么多防备，是很稀有的珍宝。",
+    "socialTip": "需要安全感不丢人，别把自己说成废物。",
+    "shareLine": "我的 SBTI 是 IMFW，需要温室但会发光。",
+    "visualPrompt": "fragile precious greenhouse flower character, soft glow, shy smile"
+  },
+  "HHHH": {
+    "compliment": "你的脑回路非常新奇，普通人格库已经无法完全解释你。",
+    "socialTip": "你不是跑偏，你是自带隐藏赛道。",
+    "shareLine": "我的 SBTI 是 HHHH，系统笑着笑着就沉默了。",
+    "visualPrompt": "absurdly cheerful mystery mascot, laughing face, colorful chaos"
+  },
+  "DRUNK": {
+    "compliment": "你情绪浓度很高，热烈得像一杯刚倒满的白酒。",
+    "socialTip": "微醺可以有，人生方向盘还是要拿稳。",
+    "shareLine": "我的 SBTI 是 DRUNK，保温杯里疑似有故事。",
+    "visualPrompt": "tipsy cheerful character, thermos bottle, flushed face, party lights"
+  }
+}
