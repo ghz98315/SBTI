@@ -8,6 +8,15 @@ export default defineConfig<'webpack5'>(async (merge, { command }) => {
     projectName: 'SBTI',
     date: '2026-05-29',
     designWidth: 375,
+    copy: {
+      patterns: [
+        {
+          from: 'src/sitemap.json',
+          to: 'dist/sitemap.json'
+        }
+      ],
+      options: {}
+    },
     deviceRatio: {
       640: 2.34 / 2,
       750: 1,

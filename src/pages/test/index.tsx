@@ -63,6 +63,11 @@ export default function TestPage() {
     setCurrentIndex((index) => index - 1)
   }
 
+  const goHome = () => {
+    if (isTransitioning) return
+    Taro.switchTab({ url: '/pages/index/index' })
+  }
+
   return (
     <View className='test-page'>
       <View className='progress-header'>
@@ -98,13 +103,16 @@ export default function TestPage() {
         </View>
       </View>
 
-      <View className='footer-actions'>
-        {canGoPrevious && (
-          <Button className='secondary-button' onClick={goPrevious}>
-            ← 上一题
+      {canGoPrevious && (
+        <View className='footer-actions'>
+          <Button className='secondary-button' onClick={goHome}>
+            返回首页
           </Button>
-        )}
-      </View>
+          <Button className='secondary-button' onClick={goPrevious}>
+            上一题
+          </Button>
+        </View>
+      )}
     </View>
   )
 }

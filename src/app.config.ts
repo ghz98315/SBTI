@@ -1,8 +1,10 @@
 export default defineAppConfig({
+  sitemapLocation: 'sitemap.json',
   pages: [
     'pages/index/index',
     'pages/test/index',
     'pages/result/index',
+    'pages/type-detail/index',
     'pages/ranking/index',
     'pages/profile/index',
     'pages/admin/images/index'

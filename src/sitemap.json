@@ -1,0 +1,38 @@
+{
+  "desc": "SBTI 小程序微信搜索收录规则",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "pages/index/index",
+      "priority": 1
+    },
+    {
+      "action": "allow",
+      "page": "pages/ranking/index",
+      "priority": 0.9
+    },
+    {
+      "action": "allow",
+      "page": "pages/type-detail/index",
+      "params": ["code"],
+      "matching": "inclusive",
+      "priority": 0.8
+    },
+    {
+      "action": "disallow",
+      "page": "pages/test/index"
+    },
+    {
+      "action": "disallow",
+      "page": "pages/result/index"
+    },
+    {
+      "action": "disallow",
+      "page": "pages/profile/index"
+    },
+    {
+      "action": "disallow",
+      "page": "pages/admin/images/index"
+    }
+  ]
+}

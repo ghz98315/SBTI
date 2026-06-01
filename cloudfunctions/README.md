@@ -103,3 +103,35 @@ trend   潮流头像风
 manga   轻漫画半身风
 emoji   表情包风
 ```
+
+## getShareCode
+
+用于生成结果海报底部的小程序码：
+
+```js
+wx.cloud.callFunction({
+  name: 'getShareCode',
+  data: {
+    typeCode: 'CTRL'
+  }
+})
+```
+
+这个函数会：
+
+1. 调用 `wxacode.getUnlimited` 生成跳转到首页的小程序码。
+2. scene 中携带当前人格类型，例如 `type=CTRL`。
+3. 上传到云存储 `share-codes/`。
+4. 返回临时 URL，供前端 canvas 合成分享海报。
+
+部署前需要确认云函数权限包含：
+
+```json
+{
+  "permissions": {
+    "openapi": [
+      "wxacode.getUnlimited"
+    ]
+  }
+}
+```

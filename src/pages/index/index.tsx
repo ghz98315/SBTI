@@ -12,7 +12,7 @@ export default function HomePage() {
       <View className='hero'>
         <View className='trend-badge'>♪ WECHAT TRENDING V2.0</View>
         <Text className='hero-title'>SBTI</Text>
-        <Text className='hero-subtitle'>Social Behavior Type Indicator</Text>
+        <Text className='hero-subtitle'>社交人格趣味测试</Text>
         <Text className='hero-hot'>MBTI测烦了？</Text>
         <Text className='hero-copy'>31题测出你的隐藏人格宇宙，看看你是哪一种神仙状态。</Text>
 

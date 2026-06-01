@@ -47,6 +47,15 @@ interface GenerateImageResult {
   message?: string
 }
 
+interface ShareCodeResult {
+  success: boolean
+  imageUrl?: string
+  fileID?: string
+  scene?: string
+  code?: string
+  message?: string
+}
+
 const typeExtras = typeExtrasData as Record<string, TypeExtra>
 const imageStyles = imageStylesData as Array<{ id: string; name: string; prompt: string }>
 
@@ -133,6 +142,37 @@ export async function generateTypeImage(type: TypeMatch, styleId = pickRandomSty
       success: false,
       code: 'CALL_FAILED',
       message: error instanceof Error ? error.message : '调用生图云函数失败'
+    }
+  }
+}
+
+export async function fetchShareCode(typeCode: string): Promise<ShareCodeResult> {
+  const cloud = (Taro as CloudApi).cloud
+  if (!cloud) {
+    return {
+      success: false,
+      code: 'CLOUD_UNAVAILABLE',
+      message: '当前环境不可调用微信云函数'
+    }
+  }
+
+  try {
+    const response = await withTimeout(
+      cloud.callFunction({
+        name: 'getShareCode',
+        data: {
+          typeCode
+        }
+      }),
+      20000,
+      '生成小程序码超时，请检查 getShareCode 云函数是否已部署'
+    )
+    return response.result as ShareCodeResult
+  } catch (error) {
+    return {
+      success: false,
+      code: 'CALL_FAILED',
+      message: error instanceof Error ? error.message : '生成小程序码失败'
     }
   }
 }

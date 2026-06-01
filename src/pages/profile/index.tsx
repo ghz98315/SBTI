@@ -65,7 +65,6 @@ export default function ProfilePage() {
             <Text className='user-name'>我的人格云档案</Text>
             <Text className='active-badge'>CLOUD ACTIVE</Text>
           </View>
-          <Text className='user-id'>每次测试都会自动保存到本机与云端</Text>
         </View>
       </View>
 

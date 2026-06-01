@@ -1,7 +1,9 @@
 import { Button, Image, Text, View } from '@tarojs/components'
+import Taro, { useDidShow } from '@tarojs/taro'
 import { useEffect, useMemo, useState } from 'react'
 import { fetchRandomTypeImage } from '@/services/image'
-import type { TypeMatch } from '@/types'
+import { fetchTestHistory } from '@/services/history'
+import type { TestResult, TypeMatch } from '@/types'
 import { sbtiTypes } from '@/utils/data'
 import './index.scss'
 
@@ -16,9 +18,15 @@ const filters: Array<{ id: FilterType; label: string }> = [
 
 const emojis = ['🐦', '🦢', '🦅', '🐨', '🦋', '🦊', '🐼', '🐯', '🐳', '🦜', '🐶', '🐕‍🦺']
 
-function getCount(index: number) {
-  const counts = [142, 98, 64, 178, 240, 115, 310, 412, 185, 125, 167, 210]
-  return counts[index % counts.length]
+const BASE_TOTAL_TESTS = 1888
+const BASE_TYPE_COUNTS = [
+  56, 39, 25, 70, 94, 45, 122, 162, 73,
+  49, 66, 83, 56, 39, 25, 70, 94, 45,
+  122, 162, 73, 49, 66, 83, 56, 39, 25
+]
+
+function getBaseCount(index: number) {
+  return BASE_TYPE_COUNTS[index] || 0
 }
 
 function getFilterIndex(filter: FilterType) {
@@ -35,16 +43,44 @@ function getInstinctCode(index: number) {
 export default function RankingPage() {
   const [activeFilter, setActiveFilter] = useState<FilterType>('all')
   const [typeImages, setTypeImages] = useState<Record<string, string>>({})
+  const [history, setHistory] = useState<TestResult[]>([])
+
+  const historyCountMap = useMemo(() => {
+    return history.reduce<Record<string, number>>((map, item) => {
+      map[item.primary.code] = (map[item.primary.code] || 0) + 1
+      return map
+    }, {})
+  }, [history])
+
+  const getTypeCount = (code: string) => {
+    const index = sbtiTypes.findIndex((item) => item.code === code)
+    return getBaseCount(index) + (historyCountMap[code] || 0)
+  }
 
   const visibleTypes = useMemo(() => {
     const filterIndex = getFilterIndex(activeFilter)
-    if (filterIndex < 0) return sbtiTypes
-    return sbtiTypes.filter((_, index) => index % 3 === filterIndex)
-  }, [activeFilter])
+    const filteredTypes = filterIndex < 0 ? sbtiTypes : sbtiTypes.filter((_, index) => index % 3 === filterIndex)
+    return [...filteredTypes].sort((a, b) => getTypeCount(b.code) - getTypeCount(a.code))
+  }, [activeFilter, historyCountMap])
 
   const totalTests = useMemo(() => {
-    return sbtiTypes.reduce((total, _, index) => total + getCount(index), 0)
-  }, [])
+    return BASE_TOTAL_TESTS + history.length
+  }, [history.length])
+
+  const loadHistory = async () => {
+    const data = await fetchTestHistory()
+    setHistory(data)
+  }
+
+  const openDetail = (item: (typeof sbtiTypes)[number]) => {
+    Taro.navigateTo({
+      url: `/pages/type-detail/index?code=${encodeURIComponent(item.code)}`
+    })
+  }
+
+  useDidShow(() => {
+    loadHistory()
+  })
 
   useEffect(() => {
     let disposed = false
@@ -105,7 +141,7 @@ export default function RankingPage() {
       </View>
 
       <Text className='tip-text'>
-        点击下方任何卡片，可直接调用 <Text className='tip-highlight'>云函数</Text> 从云数据库拉取深度解析。
+        点击下方任何卡片，可查看深度解析。
       </Text>
 
       <View className='type-list'>
@@ -114,7 +150,11 @@ export default function RankingPage() {
           const safeIndex = originalIndex >= 0 ? originalIndex : index
 
           return (
-            <View className='type-card' key={item.code}>
+            <Button
+              className='type-card'
+              key={item.code}
+              onClick={() => openDetail(item)}
+            >
               <View className='emoji-box'>
                 {typeImages[item.code] ? (
                   <Image className='type-image' src={typeImages[item.code]} mode='aspectFill' />
@@ -135,9 +175,12 @@ export default function RankingPage() {
 
               <View className='count-box'>
                 <Text className='count-label'>累计匹配数</Text>
-                <Text className='count-value'>{getCount(safeIndex)} 人</Text>
+                <Text className='count-value'>{getTypeCount(item.code)} 人</Text>
+                <View className='detail-entry'>
+                  查看解析
+                </View>
               </View>
-            </View>
+            </Button>
           )
         })}
       </View>

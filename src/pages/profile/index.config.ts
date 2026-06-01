@@ -1,3 +1,3 @@
 export default definePageConfig({
-  navigationBarTitleText: '📁 微信云盘测试空间'
+  navigationBarTitleText: '云档案'
 })
