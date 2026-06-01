@@ -49,6 +49,20 @@ function compactText(text: string, maxLength: number) {
   return text.length > maxLength ? `${text.slice(0, maxLength)}...` : text
 }
 
+function wait(ms: number) {
+  return new Promise<void>((resolve) => {
+    setTimeout(resolve, ms)
+  })
+}
+
+function drawCanvas(ctx: Taro.CanvasContext) {
+  return new Promise<void>((resolve) => {
+    ctx.draw(false, () => {
+      setTimeout(resolve, 180)
+    })
+  })
+}
+
 const POSTER_CANVAS_WIDTH = 375
 const POSTER_CANVAS_HEIGHT = 600
 const POSTER_EXPORT_WIDTH = 750
@@ -154,6 +168,7 @@ export default function ResultPage() {
   const [isGenerating, setIsGenerating] = useState(false)
   const [imageError, setImageError] = useState('')
   const [showShareSheet, setShowShareSheet] = useState(false)
+  const [showPosterCanvas, setShowPosterCanvas] = useState(false)
 
   useLoad(() => {
     Taro.showShareMenu({
@@ -203,6 +218,16 @@ export default function ResultPage() {
     })
   }
 
+  const openShareSheet = () => {
+    Taro.pageScrollTo({
+      scrollTop: 0,
+      duration: 0,
+      complete: () => {
+        setShowShareSheet(true)
+      }
+    })
+  }
+
   const loadRandomImage = async (targetResult = result) => {
     if (!targetResult) return
     setIsGenerating(true)
@@ -224,8 +249,11 @@ export default function ResultPage() {
 
     setIsGenerating(true)
     setImageError('')
+    setShowPosterCanvas(true)
 
     try {
+      await wait(120)
+
       const extraForPoster = getTypeExtra(result.primary.code)
       const posterFeatures = [
         extraForPoster?.shareLine || `我的 SBTI 是 ${result.primary.code}，${result.primary.name}`,
@@ -323,16 +351,19 @@ export default function ResultPage() {
       ctx.fill()
       ctx.drawImage(codePath, 524, 1060, 88, 88)
 
-      fillText(ctx, '你也来测测你是什么社交人格', 92, 1084, 28, '#ffffff')
-      fillText(ctx, '扫码看看你的 SBTI 是哪一种', 92, 1126, 24, 'rgba(255, 255, 255, 0.76)')
+      fillText(ctx, '来测测你是什么社交人格', 92, 1084, 28, '#ffffff')
+      fillText(ctx, '看看你的 ', 92, 1126, 24, 'rgba(255, 255, 255, 0.76)')
+      fillText(ctx, 'SBTI', 196, 1126, 28, '#f9a8d4')
+      fillText(ctx, ' 是哪一种？', 260, 1126, 24, 'rgba(255, 255, 255, 0.76)')
 
-      await new Promise<void>((resolve) => {
-        ctx.draw(false, () => resolve())
-      })
+      await drawCanvas(ctx)
 
       const nextPosterUrl = await canvasToTempFilePath('sharePosterCanvas')
       setPosterUrl(nextPosterUrl)
-      Taro.previewImage({
+      setShowShareSheet(false)
+      await wait(80)
+
+      await Taro.previewImage({
         current: nextPosterUrl,
         urls: [nextPosterUrl]
       })
@@ -343,6 +374,7 @@ export default function ResultPage() {
     } catch (error) {
       setImageError(error instanceof Error ? error.message : '生成分享图失败')
     } finally {
+      setShowPosterCanvas(false)
       setIsGenerating(false)
     }
   }
@@ -376,11 +408,13 @@ export default function ResultPage() {
 
   return (
     <View className='result-page'>
-      <Canvas
-        canvasId='sharePosterCanvas'
-        className='poster-canvas'
-        style={{ width: `${POSTER_CANVAS_WIDTH}px`, height: `${POSTER_CANVAS_HEIGHT}px` }}
-      />
+      {showPosterCanvas && (
+        <Canvas
+          canvasId='sharePosterCanvas'
+          className='poster-canvas'
+          style={{ width: `${POSTER_CANVAS_WIDTH}px`, height: `${POSTER_CANVAS_HEIGHT}px` }}
+        />
+      )}
       <View className='result-card'>
         <View className='card-topline'>
           <Text className='label'>🔖 SBTI 青年社交档案</Text>
@@ -447,11 +481,15 @@ export default function ResultPage() {
           </View>
         </View>
 
+        <Text className='result-footer-cta'>
+          来测测你是什么社交人格，看看你的 <Text className='result-footer-code'>SBTI</Text> 是哪一种？
+        </Text>
+
         {imageError && <Text className='image-error'>{imageError}</Text>}
       </View>
 
       <View className='actions'>
-        <Button className='share-button' onClick={() => setShowShareSheet(true)}>
+        <Button className='share-button' onClick={openShareSheet}>
           ⛓ 分享匹配档案
         </Button>
         <Button className='primary-button' onClick={restart}>
@@ -460,74 +498,80 @@ export default function ResultPage() {
       </View>
 
       {showShareSheet && (
-        <View className='share-mask' onClick={() => setShowShareSheet(false)}>
+        <View className='share-mask' catchMove onClick={() => setShowShareSheet(false)}>
           <View className='share-sheet' onClick={(event) => event.stopPropagation()}>
-            <View className='share-preview'>
-              <View className='share-card-topline'>
-                <Text className='share-kicker'>我的 SBTI 人格测试结果</Text>
-                <Text className='share-code'>{shortCode}</Text>
-              </View>
-
-              <View className='share-hero'>
-                <Text className='share-code-big' style={{ fontSize: shareCodeSize }}>
-                  {result.primary.code}
-                </Text>
-                <Text className='share-title'>{result.primary.name}</Text>
-                <View className='share-visual-focus'>
-                  {imageUrl ? (
-                    <Image className='share-avatar' src={imageUrl} mode='aspectFill' />
-                  ) : (
-                    <Text className='share-emoji'>{resultEmoji}</Text>
-                  )}
+            <View className='share-body'>
+              <View className='share-preview'>
+                <View className='share-card-topline'>
+                  <Text className='share-kicker'>我的 SBTI 人格测试结果</Text>
+                  <Text className='share-code'>{shortCode}</Text>
                 </View>
-                <Text className='share-desc'>{extra?.shareLine || result.primary.intro}</Text>
-              </View>
 
-              <View className='share-feature-panel'>
-                <Text className='share-section-title'>我的人格特征</Text>
-                {shareFeatureLines.map((item) => (
-                  <Text className='share-feature-line' key={item}>
-                    · {item}
+                <View className='share-hero'>
+                  <Text className='share-code-big' style={{ fontSize: shareCodeSize }}>
+                    {result.primary.code}
                   </Text>
-                ))}
-              </View>
-
-              <View className='share-stats'>
-                <View className='share-stat-item'>
-                  <Text className='share-stat-label'>匹配度</Text>
-                  <Text className='share-stat-value'>{result.primary.matchPercent}%</Text>
+                  <Text className='share-title'>{result.primary.name}</Text>
+                  <View className='share-visual-focus'>
+                    {imageUrl ? (
+                      <Image className='share-avatar' src={imageUrl} mode='aspectFill' />
+                    ) : (
+                      <Text className='share-emoji'>{resultEmoji}</Text>
+                    )}
+                  </View>
+                  <Text className='share-desc'>{extra?.shareLine || result.primary.intro}</Text>
                 </View>
-                <View className='share-stat-item'>
-                  <Text className='share-stat-label'>最像好友</Text>
-                  <Text className='share-stat-value'>{topFriendText}</Text>
-                </View>
-              </View>
 
-              <Text className='share-cta'>你也来测测你是什么社交人格，看看你的 SBTI 是哪一种。</Text>
+                <View className='share-stats'>
+                  <View className='share-stat-item'>
+                    <Text className='share-stat-label'>匹配度</Text>
+                    <Text className='share-stat-value'>{result.primary.matchPercent}%</Text>
+                  </View>
+                  <View className='share-stat-item'>
+                    <Text className='share-stat-label'>最像好友</Text>
+                    <Text className='share-stat-value'>{topFriendText}</Text>
+                  </View>
+                </View>
+
+                <View className='share-feature-panel'>
+                  <Text className='share-section-title'>我的人格特征</Text>
+                  {shareFeatureLines.slice(0, 2).map((item) => (
+                    <Text className='share-feature-line' key={item}>
+                      · {item}
+                    </Text>
+                  ))}
+                </View>
+
+                <Text className='share-cta'>
+                  来测测你是什么社交人格，看看你的 <Text className='share-cta-code'>SBTI</Text> 是哪一种？
+                </Text>
+              </View>
             </View>
 
-            <View className='share-options'>
-              <Button className='share-option' openType='share' onClick={() => setShowShareSheet(false)}>
-                <Text className='share-icon pink'>↗</Text>
-                <Text className='share-option-text'>发送给朋友</Text>
-              </Button>
-              <Button className='share-option' onClick={openTimelineMenu}>
-                <Text className='share-icon purple'>◎</Text>
-                <Text className='share-option-text'>分享到朋友圈</Text>
-              </Button>
-              <Button className='share-option' loading={isGenerating} onClick={generateSharePoster}>
-                <Text className='share-icon blue'>⌁</Text>
-                <Text className='share-option-text'>生成分享图</Text>
-              </Button>
-              <Button className='share-option' onClick={saveMiniProgram}>
-                <Text className='share-icon amber'>▱</Text>
-                <Text className='share-option-text'>添加我的小程序</Text>
+            <View className='share-footer'>
+              <View className='share-options'>
+                <Button className='share-option' openType='share' onClick={() => setShowShareSheet(false)}>
+                  <Text className='share-icon pink'>↗</Text>
+                  <Text className='share-option-text'>发送给朋友</Text>
+                </Button>
+                <Button className='share-option' onClick={openTimelineMenu}>
+                  <Text className='share-icon purple'>◎</Text>
+                  <Text className='share-option-text'>分享到朋友圈</Text>
+                </Button>
+                <Button className='share-option' loading={isGenerating} onClick={generateSharePoster}>
+                  <Text className='share-icon blue'>⌁</Text>
+                  <Text className='share-option-text'>生成分享图</Text>
+                </Button>
+                <Button className='share-option' onClick={saveMiniProgram}>
+                  <Text className='share-icon amber'>▱</Text>
+                  <Text className='share-option-text'>添加我的小程序</Text>
+                </Button>
+              </View>
+
+              <Button className='cancel-button' onClick={() => setShowShareSheet(false)}>
+                取消
               </Button>
             </View>
-
-            <Button className='cancel-button' onClick={() => setShowShareSheet(false)}>
-              取消
-            </Button>
           </View>
         </View>
       )}

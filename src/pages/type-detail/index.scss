@@ -1,6 +1,6 @@
 .type-detail-page {
   min-height: 100vh;
-  padding: 42rpx 46rpx 132rpx;
+  padding: 42rpx 46rpx 76rpx;
   background: linear-gradient(145deg, #171927 0%, #4b163b 52%, #102943 100%);
   color: #ffffff;
 }
@@ -158,14 +158,10 @@
 }
 
 .action-row {
-  position: fixed;
-  right: 34rpx;
-  bottom: 38rpx;
-  left: 34rpx;
-  z-index: 4;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18rpx;
+  margin-top: 30rpx;
 }
 
 .ghost-button,

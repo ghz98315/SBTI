@@ -1,22 +1,17 @@
 {
-  "desc": "SBTI 小程序微信搜索收录规则",
+  "desc": "SBTI miniprogram sitemap",
   "rules": [
     {
       "action": "allow",
-      "page": "pages/index/index",
-      "priority": 1
+      "page": "pages/index/index"
     },
     {
       "action": "allow",
-      "page": "pages/ranking/index",
-      "priority": 0.9
+      "page": "pages/ranking/index"
     },
     {
       "action": "allow",
-      "page": "pages/type-detail/index",
-      "params": ["code"],
-      "matching": "inclusive",
-      "priority": 0.8
+      "page": "pages/type-detail/index"
     },
     {
       "action": "disallow",
